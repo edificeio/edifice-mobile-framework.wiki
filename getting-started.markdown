@@ -63,7 +63,7 @@ node ode-plugin.js override restore
 ```
 By default, platform configuration isn't overrided because it contains some private information. The override command will prompt you a custom repository to fetch your override platform configuration.
 
-Please check the full documentation on the override plugin.
+Please check the full documentation on the [override](./overrides) plugin.
 
 Troubleshooting
 -----------------
