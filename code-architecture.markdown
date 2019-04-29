@@ -63,3 +63,16 @@ Code architecture
 - Move `pushNotifications.ts` in `infra/`
 - Distinguish between `infra` and `utils`
 - What is `app.json` ?
+
+## Pocket tab architecture
+The way you implement a tab is up to you, but there some key concepts you may use : 
+- `index.ts` => imports for this tab (root component, reducer, and route config)
+- `config.ts` => constants for displaying this tab (apart from `index.ts` to avoid circular deps)
+- `navigator.ts` => route definition
+- `actionsTypes/` => Redux action types declaration
+- `actions/` => Actions & thunks
+- `components/` => Dumb React components
+- `containers/` => React containers
+- `reducer/` => Redux reducer and sub-reducers for this tab
+
+Each of these file will be detailed in this wiki.
