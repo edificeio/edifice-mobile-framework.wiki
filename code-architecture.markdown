@@ -75,4 +75,4 @@ The way you implement a tab is up to you, but there some key concepts you may us
 - `containers/` => React containers
 - `reducer/` => Redux reducer and sub-reducers for this tab
 
-Each of these file will be detailed in this wiki.
+Each of these files and directories will be detailed in this wiki.
