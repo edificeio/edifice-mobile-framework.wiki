@@ -1,0 +1,48 @@
+Getting stared
+==============
+
+Pocket, as a React Native application, has to layers of code : a Javascript (actually Typescript) part, ans a Native one (Java for Android, objC/Swift for iOS).
+
+1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
+
+2. Once all environment dependencies are installed, you can start running Pocket locally :
+
+```bash
+# Clone
+git clone http://<YOUR TETRAGRAPH>@code.web-education.net/ODE/mobile-app.git
+# Note : <YOUR TETRAGRAPH> is your 4-letter identifier within Open Digital Education.
+
+cd mobile-app
+
+npm install
+
+# [ONLY FOR iOS] Cocoa pods
+cd ios
+pod install
+cd ..
+
+# Run for iOS
+react-native run-ios
+# - OR -
+react-native run-ios --device="iPhoneXsMax"
+# You can use any iOS official device name, or any connected physical device's one (ex: "iPhone de Valentin").
+
+# Run for Android
+# Start !
+# /!\ Make sure your virtual device is started or your physical device is connected !
+react-native run-android
+# - OR -
+react-native run-android --deviceId [string]
+# Use an Id given by the `adb devices` command.
+```
+
+Note on Debugging
+-----------------
+
+Because of the two layers of code (JS and Native), you cannot debug Pocket just with one tool.
+
+To debug JS part, you can install a remote JS debugger, like [React Native Debugguer](https://github.com/jhen0409/react-native-debugger).
+
+To debug iOS native code, you may use Xcode.
+
+To debug Android native code, you may use Android Studio, or run `adb logcat` in a terminal.
