@@ -56,3 +56,10 @@ Code architecture
 - `AppStore.ts` => Application wrapper
 - (`Conf.ts`) => Override platform configuration (generated)
 - `pushNotifications.ts` => push-notifs handler
+
+## Things that need to be fixed
+- Remove unused projects on iOS
+- Define styles in `styles/`
+- Move `pushNotifications.ts` in `infra/`
+- Distinguish between `infra` and `utils`
+- What is `app.json` ?
