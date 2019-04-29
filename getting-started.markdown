@@ -46,3 +46,7 @@ To debug JS part, you can install a remote JS debugger, like [React Native Debug
 To debug iOS native code, you may use Xcode.
 
 To debug Android native code, you may use Android Studio, or run `adb logcat` in a terminal.
+
+Troubleshooting
+-----------------
+> No one's there... Wait just a little, problems always come fast !
