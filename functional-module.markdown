@@ -118,7 +118,9 @@ export default [
 ];
 ```
 > Order has an importance here. In the built mobile application, application modules will be displayed in the same order than defined here.  
+
 ---
+
 > For now, Timeline application is not registered here, but statically in `/app/AppStore.ts` and `/app/navigation/RootNavigator.tsx`. This will be fixed in the future.
 
 ### That's it !
