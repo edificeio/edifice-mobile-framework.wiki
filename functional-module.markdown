@@ -8,20 +8,20 @@ Application modules are independent **add-ons** that can be shipped with the ODE
 The aim of these modules is to provide a independent specific set of features (ex: conversation or homeworks). Application modules can also be an entry-point to some push-notifications.
 
 Implement an application module needs each of this:
-- One (or more) React component(s)
-- A navigation configuration
+- A *main configuration and declaration*
+- To be *globally registered* in the mobile framwork
+- One (or more) *React component*(s)
+- A *navigation configuration*
 
 An application module can also use the *Redux store* by defining:
-- A reducer
-- Some action types
-- Some actions ("thunks")
+- A *reducer*
+- Some *action types*
+- Some *actions* ("thunks")
 
-It can use the push-notification feature by:
-- Registering the push-notifications preferences
-- Having a push-notification routing function
+It can use the *push-notification* feature by:
+- Registering the *push-notifications preferences*
+- Having a *push-notification routing function*
 
-It can use the Timeline feature by providing a *Timeline plugin* aside of it.
-
-And finally, an application module needs a *main configuration and declaration*, and to be *globally registered* in the framework.
+Finally, it can use the *Timeline* feature by providing a *Timeline plugin* aside of it.
 
 This page explain how all to create a application module and how to implement all these features for your custom module.
