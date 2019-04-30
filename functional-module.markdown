@@ -7,7 +7,7 @@ Application modules are independent **add-ons** that can be shipped with the ODE
 
 The aim of these modules is to provide a independent specific set of features (ex: conversation or homeworks). Application modules can also be an entry-point to some push-notifications.
 
-Implement an application module needs each of this:
+Implement an application module need each of this:
 - A *main configuration and declaration*
 - To be *globally registered* in the Mobile Framework
 - One (or more) *React component*(s)
