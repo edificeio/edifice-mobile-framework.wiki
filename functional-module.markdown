@@ -13,18 +13,9 @@ Implement an application module needs each of this:
 - One (or more) *React component*(s)
 - A *navigation configuration*
 
-An application module can also use the *Redux store* by defining:
-- A *reducer*
-- Some *action types*
-- Some *actions* ("thunks")
-
-It can use the *push-notification* feature by:
-- Registering the *push-notifications preferences*
-- Having a *push-notification routing function*
-
 Finally, it can use the *Timeline* feature by providing a *Timeline plugin* aside of it.
 
-This page explain how all to create a application module and how to implement all these features for your custom module.
+This page explain how all to create an empty application module. How to implement all additional features (Redux store, push-notifications, Timeline events) have a dedicated documentation pages.
 
 Create a new application module
 ===============================
@@ -47,15 +38,12 @@ export default new FunctionalModuleConfig({
 ```
 You may also provide other optional properties to the `FunctionalModuleConfig` : 
 - `apiName`: name of the module to be used the check access rights from EntCore API. Defaults to `name` property.
-- `actionPrefix`: prefix applied to this application module action types. Defaults to uppercase `name` property (with a trailing "_", see "Action types" section of this documentation).
-- `reducerName`: name of the reducer. Defaults to `name` property.
 - `displayName`: I18n key of your application module title. Defaults to `name` property.
 - `iconName`: icon set of your application module, to be used in combination with the <IconOnOff> ui component. See "Icons" section of this documentation. Defaults to `name` property.
 
 ### 2. Create the React components of your module
 Any React component can be used as the main component .
 Consider put all your components in a `components` folder at the root of your application module hierarchy.
-If you're using *Redux state*, place only *Dumb React components* in this `components` folder, and create a `containers` folder to place your *React-Redux container components*.
 
 In most cases, a application module will need a *React Navigation navigator* as the main component.
 In this case, create your navigator in a `navigator.tsx` at the root of your application module folder : 
@@ -65,8 +53,8 @@ import * as React from "react";
 import { createStackNavigator } from "react-navigation";
 import { navScreenOptions } from "../navigation/helpers/navHelper";
 
-// import React components or containers
-import DummyPage, { DummyPageHeader } from "./containers/DummyPage";
+// import React components
+import DummyPage, { DummyPageHeader } from "./components/DummyPage";
 
 export default createStackNavigator({
   Dummy: { // Here is your navigation route's name. Should be unique across all application modules.
@@ -97,14 +85,6 @@ export class DummyPage extends React.PureComponent<IDummyPageProps, IDummyPageSt
   }
 }
 ```
-
-> Even if it's advised to make dumb components *Redux-agnostic*, declare different types for the three kind of props makes it clearer for your brain in most cases, because you'll know where do came from you props when you'll be implementing you component.  
-> You can also only define two types, for dataProps and eventProps, or be free to declare types the way you want.
-
----
-
-> If you're using Redux state, consider using React component state in cases where Redux is not useful.
-> Some data have no meaning without it's component or have no incidence on other components (typically display state), and have no reason to be in the Redux's store.
 
 ### 3. Create your application module declaration
 
@@ -137,4 +117,21 @@ export default [
   }
 ];
 ```
+> Order has an importance here. In the built mobile application, application modules will be displayed in the same order than defined here.  
+---
+> For now, Timeline application is not registered here, but statically in `/app/AppStore.ts` and `/app/navigation/RootNavigator.tsx`. This will be fixed in the future.
 
+### That's it !
+
+Your application module is ready to work.
+Don't forget to create you I18n key for your application module title (See "I18n" section of this documentation), and to create your two application module icon (See "Icons" section of this documentation).
+
+Then, you can build your app and go to your new application module in the tab bar.
+
+### Next steps
+
+Consider reading dedicated documentation pages to add somme other features to your application module : 
+
+- Redux
+- Push-notifications
+- Timeline events
