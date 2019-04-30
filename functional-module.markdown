@@ -8,7 +8,7 @@ Application modules are independent **add-ons** that can be shipped with the ODE
 The aim of these modules is to provide a independent specific set of features (ex: conversation or homeworks). Application modules can also be an entry-point to some push-notifications.
 
 Implement an application module needs each of this:
-- A main React component
+- One (or more) React component(s)
 - A navigation configuration
 
 An application module can also use the *Redux store* by defining:
