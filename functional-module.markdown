@@ -13,14 +13,12 @@ Implement an application module need each of this:
 - One (or more) *React component*(s)
 - A *navigation configuration*
 
-Finally, it can use the *Timeline* feature by providing a *Timeline plugin* aside of it.
-
 This page explain how all to create an empty application module. How to implement all additional features (Redux store, push-notifications, Timeline events) have a dedicated documentation pages.
 
 Create a new application module
 ===============================
 
-Typically, a application modules lives entirely in its own subfolder in `/app` folder. (ex: `/app/homeworks`).
+Typically, an application module lives entirely in its own subfolder in `/app` folder. (ex: `/app/homeworks`).
 *From now on, all filepaths are relative to the application module folder.* How you organize files inside your application module is up to you, but it's convenient to use the same structure for everyone.
 
 Create an application module is made by using the *moduleTool* provided by the Mobile Framework.
@@ -29,7 +27,7 @@ This *moduleTool* also provides a useful API to easily manage your files and you
 ### 1. Create application module configuration
 Create a `config.ts` at the root of your application component hierarchy : 
 
-```typescript
+```javascript
 import FunctionalModuleConfig from "../infra/moduleTool";
 
 export default new FunctionalModuleConfig({
@@ -38,11 +36,11 @@ export default new FunctionalModuleConfig({
 ```
 You may also provide other optional properties to the `FunctionalModuleConfig` : 
 - `apiName`: name of the module to be used the check access rights from EntCore API. Defaults to `name` property.
-- `displayName`: I18n key of your application module title. Defaults to `name` property.
+- `displayName`: I18n key of your application module title. See "I18n" section of this documentation. Defaults to `name` property.
 - `iconName`: icon set of your application module, to be used in combination with the <IconOnOff> ui component. See "Icons" section of this documentation. Defaults to `name` property.
 
 ### 2. Create the React components of your module
-Any React component can be used as the main component .
+Any React component can be used as the main component.
 Consider put all your components in a `components` folder at the root of your application module hierarchy.
 
 In most cases, a application module will need a *React Navigation navigator* as the main component.
