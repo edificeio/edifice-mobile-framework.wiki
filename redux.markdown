@@ -39,7 +39,7 @@ The right way to name action types is with a subject and a verb. Put the subject
 > Do `MESSAGE_FETCH_RECEIVE`.  
 > Consider put "FETCH" or "ASYNC" between subject and verb to clearly distinguish between sync and async actions.
 
-In addition to this, all your action types will be prefixed with your application module by using the *moduleTool*:
+In addition to this, all your action types will be prefixed with your application module by using the module config thet you created with the *moduleTool*:
 
 ```javscript
 import moduleConfig from "../config";
@@ -89,6 +89,7 @@ export _action_loginAsyncSuccess(userData: I_LOGIN_ASYNC_SUCCESS) => {
 
 And some thunk actions:
 
+```javascript
 export function action_login(credentials?: { username: string; password: string }) {
   return async (dispatch, getState) => {
     try {
@@ -99,10 +100,80 @@ export function action_login(credentials?: { username: string; password: string 
     }
   };
 }
-
+```
 
 ### 4. Use prebuilt actions & reducers
 
-Some action creators and reducers are provided by Mobile Framework, so you don't have to code all yours from scratch.
+Some action creators and reducers are provided by Mobile Framework, so you don't have to code all yours from scratch. They all are living in `/app/infra/redux`.
 
-> TODO : document of prebuilt Redux modules
+#### Async reducer
+The Async reducer can handle any array of data that is fetched from a distant server. The Async reducer is *not* designed to handle paginated data.
+
+> This tool is obsolete. We are planning to write a new set of prebuilt reducers and action creators in a smarter way.
+
+The Async reducer is made of action creators, thunks and a reducer creator. To use it, you need to surcharge action creators and give to the reducer creator your own one.
+
+4 actions are handled : `request`, `receive`, `fetch error` and `invalidated data`. Async reducer is designed to not more fetch data until it is invalidated manually, or using a forceFetch action.
+
+1. Create you action types
+
+```javacript
+import { asyncActionTypes } from "../../infra/redux/async";
+
+export const actionTypes = asyncActionTypes(
+  homeworkConfig.createActionType("DIARY_LIST")
+);
+```
+
+2. Create custom action creators
+
+```javascript
+export function _action_dummyDataListInvalidated() {
+  return { type: actionTypes.invalidated };
+}
+
+export function _action_dummyDataListRequested() {
+  return { type: actionTypes.requested };
+}
+
+export function _action_dummyDataListReceived(data: IDummyDataList) {
+  // Here provide a `data` property and a `receivedAt` to your action.
+  return { type: actionTypes.received, data, receivedAt: Date.now() };
+}
+
+export function _action_dummyDataListFetchError(errmsg: string) {
+  return { type: actionTypes.fetchError, error: true, errmsg };
+}
+```
+
+3. Use the prebuild thunk action to fetch data.
+Async redux tools also provide a fetch wrapper function : `asyncGetJson()`. Give it the url to fetch, and an adapter function that will convert the data from received data type to redux store data type.
+
+```javascript
+// Create a function that returns your dummy data list state from the global state of your Redux Store
+const localState = globalState =>
+  moduleConfig.getLocalState(globalState).dummyDataList;
+
+// Create your force-fetch function
+export function action_fetchDummyDataList() {
+  return async (dispatch, getState) => {
+    dispatch(_action_dummyDataListRequested());
+
+    try {
+      // Here is the fetch wrapper
+      const data = await asyncGetJson(
+        "/dummy/list", // See "Fetch" section of this documentation
+        rawData => rawData.isError ? [] : rawData.array
+      );
+      dispatch(_action_dummyDataListReceived(data));
+    } catch (errmsg) {
+      dispatch(_action_dummyDataListFetchError(errmsg));
+    }
+  };
+}
+
+// And create tour fetch-if-needed function
+export function action_fetchDummyDataListIfNeeded() {
+  return asyncFetchIfNeeded(localState, action_fetchDummyDataList);
+}
+```
