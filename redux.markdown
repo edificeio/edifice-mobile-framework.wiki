@@ -115,7 +115,7 @@ The Async reducer is made of action creators, thunks and a reducer creator. To u
 
 4 actions are handled : `request`, `receive`, `fetch error` and `invalidated data`. Async reducer is designed to not more fetch data until it is invalidated manually, or using a forceFetch action.
 
-1. Create you action types
+##### 1. Create you action types
 
 ```javacript
 import { asyncActionTypes } from "../../infra/redux/async";
@@ -125,7 +125,7 @@ export const actionTypes = asyncActionTypes(
 );
 ```
 
-2. Create custom action creators
+##### 2. Create custom action creators
 
 ```javascript
 export function _action_dummyDataListInvalidated() {
@@ -146,7 +146,7 @@ export function _action_dummyDataListFetchError(errmsg: string) {
 }
 ```
 
-3. Use the prebuild thunk action to fetch data.
+##### 3. Use the prebuild thunk action to fetch data.
 Async redux tools also provide a fetch wrapper function : `asyncGetJson()`. Give it the url to fetch, and an adapter function that will convert the data from received data type to redux store data type.
 
 ```javascript
