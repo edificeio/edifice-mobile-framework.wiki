@@ -95,6 +95,7 @@ Everything is located in the user application module, in `/app/user/actions/noti
 
 You have to add your notif types in the `includeNotifKeysByApp` map :
 
+```javascript
 export const includeNotifKeysByApp = [
   {
     appName: "messagerie",
@@ -106,6 +107,7 @@ export const includeNotifKeysByApp = [
     notifKeys: ["dummy.dummy-event", "dummy.dummy-event-2"] // Put the list of grouped notif types
   },
 ];
+```
 
 Order has an importance, groups will be printed in the same order as defined here.
 
