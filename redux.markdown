@@ -184,7 +184,7 @@ Write a reducer that handle the received data, then create a async reducer from 
 ```javascript
 import { IArrayById } from "../../infra/collections";
 import asyncReducer from "../../infra/redux/async";
-import { actionTypes } from "../actions/dummyData"; // You actions create just before
+import { actionTypes } from "../actions/dummyData"; // Your actions create just before
 
 // TYPE DEFINITIONS -------------------------------------------------------------------------------
 
