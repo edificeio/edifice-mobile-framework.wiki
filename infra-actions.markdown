@@ -1,6 +1,7 @@
 # Infra actions
 
 These actions are part of Mobile Framework and can be used in every application module or Timeline module.
+They live in the `/app/infra/actions` and `/app/infra/reducers` directories.
 
 ## Connection Tracking bar
 
