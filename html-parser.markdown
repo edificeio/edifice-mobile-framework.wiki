@@ -9,7 +9,9 @@ Html parser is build with an abstract core and two concrete implementations. Whi
 - The `text` implementation renders raw text and provide some tools for extract parts (like a short extract).
 - The `rn` implementation renders React Native components.
 
-Note : The Html Parser rely on a SAX library. It handle correct XML strings, not HTML. So you may get errors if you try to parse string that are not valid XHTML. Some woark has be done to make the Html Parser more permissive, but take care. 
+Note : The Html Parser rely on a SAX library. It handle correct XML strings, not HTML. So you may get errors if you try to parse string that are not valid XHTML. Some woark has be done to make the Html Parser more permissive, but take care.
+
+Note : The SAX library (saxophone) used loads all the html string before parse it. The length of Html string parsed depends on the device memory.
 
 ## The Text implementation
 
