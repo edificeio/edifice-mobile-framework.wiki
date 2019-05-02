@@ -112,3 +112,5 @@ export const includeNotifKeysByApp = [
 Order has an importance, groups will be printed in the same order as defined here.
 
 The notif-pref toggle button will use a new I18n key (see "I18n" section of this documentation): `"notif-pref-<YOUR_APPNAME>"`, with the appName written in the `includeNotifKeysByApp` map.
+
+> We also plan to move the notification preference registration from the user application module to your own application module
