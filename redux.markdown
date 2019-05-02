@@ -177,3 +177,46 @@ export function action_fetchDummyDataListIfNeeded() {
   return asyncFetchIfNeeded(localState, action_fetchDummyDataList);
 }
 ```
+
+##### 4. Create the reducer
+Write a reducer that handle the received data, then create a async reducer from it : 
+
+```javascript
+import { IArrayById } from "../../infra/collections";
+import asyncReducer from "../../infra/redux/async";
+import { actionTypes } from "../actions/dummyData"; // You actions create just before
+
+// TYPE DEFINITIONS -------------------------------------------------------------------------------
+
+export interface IDummyData {
+  id: string;
+  title: string;
+  content: string;
+}
+
+export type IDummyDataList = IArrayById<IDummyData>;
+// We use Mobile Framework custom collection types.
+// See "Collections" section of this documentation.
+// Here, IDummyDataList = { [id: string]: IDummyData }.
+
+// THE REDUCER ------------------------------------------------------------------------------------
+
+const stateDefault: IDummyDataList = {}; // Default state for the Redux store
+
+const dummyDataListReducer = (
+  state: IDummyDataList = stateDefault,
+  action
+) => {
+  switch (action.type) {
+    case actionTypes.received:
+      return action.data;
+    default:
+      return state;
+  }
+};
+
+export default asyncReducer<IDummyDataList>(
+  dummyDataListReducer,
+  actionTypes
+);
+```
