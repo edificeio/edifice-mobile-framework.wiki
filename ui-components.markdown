@@ -323,6 +323,17 @@ Custom view used a the page wrapper.
 This version is exactly a `TouchableOpacity`, with a particlar prop with a default value to better handle swipes. Every `<TouchableOpacity>` component must be this component instead.
 
 ## Dateview
+`/app/ui/DateView.tsx`
+
+> This component is outdated. Moment.js must be used instead. See "I18n" section of this documentation.
+
+Prints a timestamp into a readable string.
+
+Props : 
+
+- `date` (number): The timestamp to process
+- `strong` (boolean): is bold text or not. Default false.
+- `short` (boolean): Short times format, or long time format. Default true.
 
 ## Empty screen
 
