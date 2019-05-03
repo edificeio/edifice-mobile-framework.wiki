@@ -267,14 +267,60 @@ Props :
 - `style` (TouchableOpacityProps): Additional styles applied to the button.
 
 ## Card
+`/app/ui/Card.tsx`
+
+`<Card>` is `<View>` with some styles applied. There is also `<TouchCard>` that is a <TouchableOpacity> witht he same styles.
 
 ## Carousel
+`/app/ui/Carousel.tsx`
+
+The Carousel is a modal view that print full-screen images that are swipeable from one to one.
+
+Props: 
+
+- `images` (Array<{ src: ImageURISource; alt: string; linkTo?: string }>):
+  Array of the images that will be displayed in the carousel. The src must be signed in needed. The optional linkTo allow to show a extarnal link button that opens the web browser.
+- `visible` (boolean): Is the carousel active or hidden
+- `startIndex` (number): which image have to be displayed first when the carousel opens. Default `0`
+- `onClose`: (() => void): Event triggered when the user touches the close button in the corner
 
 ## Circle number
+`/app/ui/CircleNumber.tsx`
+
+This just show a tiny circle with a number inside, used for show unread messages.
+
+Props : 
+
+- nb: (number | string)
 
 ## Container Content
+`/app/ui/ContainerContent.tsx`
+
+### ArticleContainer
+Custom view used to print Timeline previews.
+
+### ListItem
+View used to layout filters.
+
+Props : 
+
+- borderBottomWidth (number): same a the equivalent style property.
+- full (boolean): Render the ListItem as active
+- nb (number): If not zero, the background color differs.
+
+### Header, LeftPanel, CenterPanel, RightPanel
+Custom views used for Timeline preview's top information
+
+### Content
+Custom view used for Conversation thread information
+
+### PageContainer
+Custom view used a the page wrapper.
 
 ## Custom `TouchableOpacity`
+`/app/ui/CustomTouchableOpacity.tsx`
+
+This version is exactly a `TouchableOpacity`, with a particlar prop with a default value to better handle swipes. Every `<TouchableOpacity>` component must be this component instead.
 
 ## Dateview
 
