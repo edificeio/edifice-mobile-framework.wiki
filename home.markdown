@@ -27,4 +27,5 @@ After that, you can read about other features that are provided by Mobile Framew
 - [Push-notifications](./push-notifications)
 - [Parse HTML content](./html-parser)
 - [Internationalization](./i18n)
+- [Styling](./style) and [UI components](./ui-components)
 - [... and other tools](./infra-actions)
