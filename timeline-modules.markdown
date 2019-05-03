@@ -6,7 +6,7 @@ Unlike the Entcore Timeline, here preview of concerned content is added to each 
 
 *Note : Mobile Framework Timeline only print the latest notification about a resource. From the user's eye, these news can move to top when the resource is updated, unlike Entcore Timeline, who print a news notiication on each update without hide the old one.*
 
-Timeline modules are **plugin-ins** that are added to the Timeline application module, to extend what type of timeline notifications can be handled.
+Timeline modules are **plugin-ins** that are added to the Timeline application module, to extend what type of timeline notifications can be handled. A timeline module can also describes how to route to it from a push-notification, as an application module does.
 
 A timeline module work at two levels : it tells how data is presented in the timeline, and how it's presented on the details view.
 
