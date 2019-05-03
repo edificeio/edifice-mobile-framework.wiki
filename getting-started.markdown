@@ -3,11 +3,11 @@ Getting stared
 
 Pocket, as a React Native application, has two layers of code : a Javascript (actually Typescript) part, and a Native one (Java for Android, objC/Swift for iOS).
 
-1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
+##### 1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
 
-> The latest compatible React Native version is currently the **0.57.1**.
+  > The latest compatible React Native version is currently the **0.57.1**.
 
-2. Once all environment dependencies are installed, you can start running Pocket locally :
+##### 2. Once all environment dependencies are installed, you can start running Pocket locally :
 
 ```bash
 # Clone
