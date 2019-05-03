@@ -176,14 +176,95 @@ Props :
 exports a certain number of icon components that are just `Icon` with a predefined name, size (`22`) and color (`white`). Used for common header icons. Available icons are `<SearchIcon>` and `<CloseIcon>`.
 
 ## Audio Player
+`/app/ui/AudioPlayer.tsx`
+
+Generates an audio media player. The media is entirely loaded before being able to play the sound. Loading is started when component is mounted.
+
+Props : 
+
+- `source` (string): url to fetch the sound media. The fetch request will be signed if necessary.
+- `style` (ViewStyle): Style applied to the container `<View>`.
 
 ## Bottom switcher
+`/app/ui/BottomSwitcher.tsx`
+
+This component is an indicator that displays the current choice of a menu at the bottom of the screen.
+
+Props : 
+
+- `onPress` (() => void): Behaves like a `<TouchableOpacity>`
+- `children` (any): You can display anything you want in the bottomSwitcher. However, it has be designed to contain `<Text>` elements, or small content.
 
 ## Button Line
+`/app/ui/ButtonLine.tsx`
+
+This module contains some buttons styles that takes the full screen width, as we are used to see "Settings" app of our device.
+
+### ButtonLine
+
+This creates a button with a white background an a slight border. It has an arrow at the right (that can be hidden) that means the button is a menu.
+
+Props : 
+
+- `onPress` (() => void): Triggered on press event
+- `title` (string): Text printed in the button
+- `color` (string): Text color
+- `hideIcon` (boolean): hides the arrow at the right.
+
+### ContainerView
+
+This is just a stylized `<View>` that make look like a `ButtonLine`.
+
+### NoTouchableContainer
+
+This is just a stylized `<View>` that make look like a `ButtonLine`, without the background neither the border.
+
+### ContainerSpacer
+
+This is a component to make some spaces between the containers and `ButtonLine` (20px).
 
 ## Buttons ok/cancel
 
+`/app/ui/ButtonsOkCancel.tsx`
+
+These components are used to generate two touchable texts. They are designed to work in a modal box.
+
+### ButtonsOkCancel
+
+One button to valid, another to cancel.
+
+Props : 
+
+- `onValid`, `onCancel` (() => void): Event props that are triggered in an evident way
+- `title` (string): Text used for the valid button
+- `cancelText` (string): Text used for the cancel button
+
+### ButtonsOkOnly
+
+Just the OK button
+
+Props : 
+
+- `onValid` (() => void): Event prop that are triggered in an evident way
+- `title` (string): Text used for the valid button
+
+### ButtonsOkCancelReverse
+
+Same as ButtonsOkCancel, but reversed.
+
 ## Button text icon
+`/app/ui/ButtonTextIcon.tsx`
+
+Text buttons with optionally an icon at the left and at the right.
+
+Props : 
+
+- `onPress` (() => void): Event prop that are triggered in an evident way
+- `disabled` (boolean): Is the button disabled ?
+- `leftName` and `rightName` (booleans): Name of the icons used at the left and at the right.
+- `title` (string): Text used for the button
+- `whiteSpace` (string): Separator betwwen text and icons. Default `" "`.
+- `style` (TouchableOpacityProps): Additional styles applied to the button.
 
 ## Card
 
