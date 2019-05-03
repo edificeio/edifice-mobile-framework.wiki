@@ -1,0 +1,33 @@
+# The Mobile Framework
+
+The Mobile Framwork let you create alternative way to use Entcore from a smartphone or a tablet.
+It is built with React Native, and some other popular libraries for React Native mobile development.
+
+## Key concepts
+
+The Mobile Framework provides a mobile application skeleton ans allow you to plug some features as different types of modules : application modules and Timeline modules.
+
+Application modules are independent set of features that often correspond to a thematic (homeworks, conversation, ...).
+
+The Timeline is a built-in application module that display enriched notifications obtained from the Entcore API.
+
+Timeline module are plugin-ins that add to the Timeline application module some extra features, to handle more types of notifications.
+
+Mobile Framework is shipped with another build-in application module that handle user information and authentication process.
+
+When you use Mobile Framwork, your job is only to add modules to provide more features to the end users.
+
+In addition to this, Mobile Framwork provide a large set of tools to make easier the creation of your modules : internationalization, Redux management, push-notifcations, html parser, etc...
+
+## Where to start
+
+You can start by reading the [Getting started](./getting-started) page which tell how to install Mobile Framework and to start to develop. Then, take a look to the [Overrides](./overrides) and to the [Code architecture](./code-architecture) before to read on what consists an [Application module](./funtional-module) and a [Timeline module](./timeline-modules).
+
+After that, you can read about other features that are provided by Mobile Framework : 
+
+- [Redux store](./redux) and [Collection types](./collection-types)
+- [Authentication](./authentication) and how to [make signed fetch requests](./signed-fetch)
+- [Push-notifications](./push-notifications)
+- [Parse HTML content](./html-parser)
+- [Internationalization](./i18n)
+- [... and other tools](./infra-actions)
