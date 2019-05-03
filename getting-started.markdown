@@ -1,7 +1,7 @@
 Getting stared
 ==============
 
-Pocket, as a React Native application, has to layers of code : a Javascript (actually Typescript) part, ans a Native one (Java for Android, objC/Swift for iOS).
+Pocket, as a React Native application, has two layers of code : a Javascript (actually Typescript) part, and a Native one (Java for Android, objC/Swift for iOS).
 
 1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
 
