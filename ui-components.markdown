@@ -337,7 +337,28 @@ Props :
 
 ## Empty screen
 
+Renders a screen containing a big title, a small description and a centered picture. This component is used when a screen has empty data.
+
+Props : 
+
+- `imageSrc` (ImageSource): source of the image. Use `require(...)` here.
+- `title` (string): Big title text
+- `text` (string): Description text
+- `imgWidth` and `imgHeight` (numbers): put the actual image size in pixels. This is to maintain aspect ratio.
+- `scale` (number): Add a scale factor to the image size compared to the total width of the page. Default `0.6`.
+
 ## Flatbutton
+
+Display a blue rounded button to display a primary action.
+
+Props : 
+
+- `disabled` (boolean)
+- `leftName` and `rightName`(String): icon names for the left and the right
+- `title` (string): text displayed in the button
+- `whiteSpace` (string): Separator between icons and title. Default `" "`.
+- `loading` (boolean): Is the button is in loading state
+- `onPress` (() => void): Event handler on press
 
 ## Grid
 
