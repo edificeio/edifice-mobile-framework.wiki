@@ -1,16 +1,20 @@
 # The Mobile Framework
 
-The Mobile Framwork let you create alternative way to use Entcore from a smartphone or a tablet.
+The Mobile Framwork let you create alternative way to use ODE Framework from a smartphone or a tablet.
 It is built with React Native, and some other popular libraries for React Native mobile development.
 
-## Key concepts
+## Key concepts and components
 
-The Mobile Framework provides a mobile application skeleton ans allow you to plug some features as different types of modules : **application modules** and **Timeline modules**.
+The Mobile Framework provides a mobile application boilerplate. It furnishes
 
-- [Application modules](./functional-module) are independent set of features that often correspond to a thematic (homeworks, conversation, ...). The Timeline is a built-in application module that display enriched notifications obtained from the Entcore API. 
+- a base configured React Native application
+- an asset customization tool to brand your final application
+- a Typescript client library to consume more usefull ODE API (authentification, notification, user right ...)
+- a React Native UI Component library
+- an extension system. It allows you to plug some features as different types of modules : **application modules** and **Timeline modules**.
+  - [Application modules](./functional-module) are independent set of features that often correspond to a thematic (homeworks, conversation, ...). The Timeline is a built-in application module that display enriched notifications obtained from the ODE Framewok API. 
 Mobile Framework is shipped with [another build-in application module](./authentication) that handle user information and authentication process.
-
-- [Timeline modules](./timeline-modules) are plugin-ins that add to the Timeline application module some extra features, to handle more types of notifications.
+  - [Timeline modules](./timeline-modules) are extensions that add to the Timeline module some extra features, to handle more sources of notifications.
 
 When you use Mobile Framework, your job is only to add modules to provide more features to the end users.
 
