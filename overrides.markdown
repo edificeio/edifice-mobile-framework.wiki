@@ -1,4 +1,4 @@
-# Building customized environnement
+# Override assets and configuration
 
 A cli tool "ode-plugin" is available to help you customized your application by overriding assets or choose the right config files according to the context.
 
