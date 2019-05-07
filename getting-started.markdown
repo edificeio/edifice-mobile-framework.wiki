@@ -17,19 +17,22 @@ git clone http://<YOUR TETRAGRAPH>@code.web-education.net/ODE/mobile-app.git
 cd mobile-app
 
 npm install
+```
 
-# [ONLY FOR iOS] Cocoa pods
+Run only for IOS
+```bash
 cd ios
 pod install
 cd ..
-
-# Run for iOS
 react-native run-ios
 # - OR -
 react-native run-ios --device="iPhoneXsMax"
 # You can use any iOS official device name, or any connected physical device's one (ex: "iPhone de Valentin").
+```
 
-# Run for Android
+Run only for Android
+```bash
+
 # Start !
 # /!\ Make sure your virtual device is started or your physical device is connected !
 react-native run-android
