@@ -135,4 +135,4 @@ Consider reading dedicated documentation pages to add somme other features to yo
 
 - [Redux](./redux)
 - [Push-notifications](./push-notifications)
-- [Timeline events](./timeline-modules)
+- [Timeline events](./timeline-plugin)

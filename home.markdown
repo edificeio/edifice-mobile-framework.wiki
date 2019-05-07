@@ -17,7 +17,7 @@ The Mobile Framework provides a mobile application boilerplate. It furnishes a l
   - Profile that allow user to manage personal informations 
 - an extension system. It allows you to plug some features as different types of modules : **application modules** and **Timeline modules**.
   - [Application modules](./functional-module) are independent set of features that often correspond to a thematic (homeworks, conversation, ...)
-  - [Timeline modules](./timeline-modules) are extensions that add to the Timeline module some extra features, to handle more sources of notifications
+  - [Timeline plugins](./timeline-plugin) are extensions that add to the Timeline module some extra features, to handle more sources of notifications
 
 When you use Mobile Framework, your job is only to add modules to provide more features to the end users.
 
