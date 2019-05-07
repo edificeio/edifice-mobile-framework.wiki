@@ -1,4 +1,4 @@
-# Timeline plug-in
+# Timeline plugin
 
 The Timeline built-in functional module prints enriched and interactive notification collected from an ODE platform.
 Unlike Web Timeline, notification is completed with a rich teaser from the targeted ressource. The full ressource can be read on the spot (so from Timeline module) to ease user progression. 
