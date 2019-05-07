@@ -21,10 +21,6 @@ Timeline plugin must be implement within the timeline functional module. It is m
 
 First, you have to include the application name in the request sent to the server, in `app/timeline/actions/storedFilters.ts`, in the `timelineApps` array. Adds the name that corresponds to the `type` property of your (web) timeline notifications. This array will be converted to query params.
 
-> RAFIK => Surement plus utile avec le filtrage coté serveur si la preview est absente
-Then, you must check the excluded notification types in `app/timeline/actions/dataTypes.ts`, line 223.
-The `excludeTypes` array contains all types that will be automatically removed from the response of the web Timeline API. Add the ones you need.
-
 ### 2. Write a dataType function to handle your notification data
 
 In `app/timeline/actions/dataTypes.ts`, you have to add a new clause in the switch statement to handle your notification data. Use the uppercase name of the application (as it is received in the `type` property of your notification) as the case name.
