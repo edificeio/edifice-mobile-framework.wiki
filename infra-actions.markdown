@@ -19,7 +19,7 @@ Just dispatch the action with a new height in pixels.
 
 > This section will be rewritten cause this module doesn't seems to work well.
 
-The workspace module provides two thunk action to upload images from the device to the Entcore workspace: 
+The workspace module provides two thunk actions to upload images from the device to the ODE platform workspace: 
 
 - `takePhoto()` open a dialog to take a photograph and returns the local uri
 - `uploadImage()` sends the picture to the workspace and returns the distant url.

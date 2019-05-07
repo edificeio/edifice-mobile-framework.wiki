@@ -3,7 +3,7 @@
 These notifications are that native ones that displays on a smartphone or a tablet, that we can see on the lock screen, or by sliding down the top of the screen.
 Touching a push-notification open a corresponding app on the corresponding page.
 
-Mobile Framework works with the Timeline app of Entcore and Google Cloud Messaging to provide the push-notification feature.
+Mobile Framework works with the Web Timeline of ODE platform and Google Cloud Messaging to provide the push-notification feature.
 
 Users will be able to see push-notification that take them to the right page when open it. They will also be able to toggle push-notifications in the `user` application module.
 
@@ -13,7 +13,7 @@ The role of Mobile Framework is not to send or receive push-notifications, but t
 
 > ToDo : Nabil, là je suis largué...
 
-## Configure Entcore (Not Mobile Framework)
+## Configure ODE platform (Not Mobile Framework)
 
 Once Google Cloud Messaging, you will have a private key to put in your ODE Springboard configuration, in `entcore.json`, in the timeline app configuration :
 
@@ -40,7 +40,7 @@ A Timeline event that will raise a push-notification has to be configured in his
 }
 ```
 
-For more details about all this procedure, check the push-notification section of Entcore's documentation.
+For more details about all this procedure, check https://github.com/opendigitaleducation/reference-manual/blob/notification/dev/back/notification.adoc.
 
 ## Set up Push-notification routing for Mobile Framework
 

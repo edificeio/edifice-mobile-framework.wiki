@@ -44,7 +44,7 @@ You can put several options to the parser :
 - `ignoreClass`: string[] (default empty)
   Give an array containing html classnames. If a tag has a class that is present in this array, he and all its children will not be parsed.
 - `preventZWSP`: boolean (default true)
-  Ignore parsing of all "Zero-Width SPace" character that are not visible but are not considered as regular spaces. Some ZWSP chars has been observed in some content generated with the Entcore's editor.
+  Ignore parsing of all "Zero-Width SPace" character that are not visible but are not considered as regular spaces. Some ZWSP chars has been observed in some content generated with the ODE Framework's editor.
 - `emptyDiv2Br`: boolean (default true)
   Should empty <div> tags interpreted as <br/> tags or simply be ignored.
 - `parseEntities`: boolean (default true)
@@ -57,7 +57,7 @@ You can put several options to the parser :
 - `hyperlinks`: boolean (default true)
   Parse <a> tags into links (also works with image-links)
 - `images`: boolean (default true)
-  Parse <img> tags. Images are grouped into a image grid when they are siblings. Custom Entcore emojis are parsed as inline images.
+  Parse <img> tags. Images are grouped into a image grid when they are siblings. Custom ODE Framework emojis are parsed as inline images.
 - `iframes`: boolean (default true)
   Parse <iframe> tags (Youtube video, interactive content, etc...)
 - `audio`: boolean (default true)
