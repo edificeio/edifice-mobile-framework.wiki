@@ -1,33 +1,33 @@
-# Timeline modules
+# Timeline plug-in
 
-The Timeline application module is a way to print some events of the Entcore Timeline.
-The Mobile Fromework Timeline is a Facebook-inspired view where each notification can be interactive.
-Unlike the Entcore Timeline, here preview of concerned content is added to each notification, and the user can read the entire corresponding content just by touching it.
+The Timeline built-in functional module prints enriched and interactive notification collected from an ODE platform.
+Unlike Web Timeline, notification is completed with a rich teaser from the targeted ressource. The full ressource can be read on the spot (so from Timeline module) to ease user progression. 
 
-*Note : Mobile Framework Timeline only print the latest notification about a resource. From the user's eye, these news can move to top when the resource is updated, unlike Entcore Timeline, who print a news notiication on each update without hide the old one.*
+*Note : Mobile Framework Timeline only prints the latest notification about a resource. From the user's eye, these news can move to top when the resource is updated, unlike Web Timeline, that stacks a news notification on each update.*
 
-Timeline modules are **plugin-ins** that are added to the Timeline application module, to extend what type of timeline notifications can be handled. A timeline module can also describes how to route to it from a push-notification, as an application module does.
+Timeline plugins extend the set of notification's type handled in the Timeline functional module. A timeline plugin can also describe how to route to it from a push-notification, as an functional module does.
 
-A timeline module work at two levels : it tells how data is presented in the timeline, and how it's presented on the details view.
+A timeline plugin works at two levels : it tells how data is displayed on the timeline view and on the details view.
 
-Implement a new Timeline module is currently made within the timeline application module and is made by declare a new data type that will generate a url or a html content to show to the user.
+Timeline plugin must be implement within the timeline functional module. It is made by declare a new data type that will generate a url or a html content to show to the user.
 
 *Note : The application backend code must be send a `preview` property in the notification data of your timeline notification.* Otherwise, all notifications generated without this property won't be sent to Mobile Framework.
 
-## Create a new Timeline module
+## Create a new Timeline plugin
 
-> Caution : Timeline modules aren't currently designed in a scalable way. This will be rewritten in the future. for now, you need to dig down in Timeline application module to implement your Timeline module.
+> Caution : Timeline plugins aren't currently designed in a modular way. This will be rewritten in the future. for now, you need to dig down in Timeline functional module to implement your Timeline plugin.
 
 ### 1. Make your notification be received by Mobile Framework
 
-First, you have to include the application name in the request sent to the server, in `app/timeline/actions/storedFilters.ts`, line 3, in the `timelineApps` array. Adds the name that corresponds to the `type` property of your (web) timeline events. This array will be converted to query params.
+First, you have to include the application name in the request sent to the server, in `app/timeline/actions/storedFilters.ts`, in the `timelineApps` array. Adds the name that corresponds to the `type` property of your (web) timeline notifications. This array will be converted to query params.
 
+> RAFIK => Surement plus utile avec le filtrage coté serveur si la preview est absente
 Then, you must check the excluded notification types in `app/timeline/actions/dataTypes.ts`, line 223.
 The `excludeTypes` array contains all types that will be automatically removed from the response of the web Timeline API. Add the ones you need.
 
 ### 2. Write a dataType function to handle your notification data
 
-In `app/timeline/actions/dataTypes.ts`, you have to add a new clause in the switch statement declared line 89 to handle your notification data. Use the uppercase name of the application (as it is received in the `type` property of your notification) as the case name.
+In `app/timeline/actions/dataTypes.ts`, you have to add a new clause in the switch statement to handle your notification data. Use the uppercase name of the application (as it is received in the `type` property of your notification) as the case name.
 
 Your data type case must return an object which contains : 
 
