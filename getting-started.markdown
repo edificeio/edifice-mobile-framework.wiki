@@ -1,20 +1,20 @@
 Getting stared
 ==============
 
-Pocket, as a React Native application, has two layers of code : a Javascript (actually Typescript) part, and a Native one (Java for Android, objC/Swift for iOS).
+ODE Mobile Framework, as a React Native application, has two layers of code : a Javascript (actually Typescript) part, and a Native one (Java for Android, objC/Swift for iOS).
 
 ##### 1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
 
   > The latest compatible React Native version is currently the **0.57.1**.
 
-##### 2. Once all environment dependencies are installed, you can start running Pocket locally :
+##### 2. Once all environment dependencies are installed, you can start running ODE Mobile Framework locally :
 
 ```bash
 # Clone
-git clone http://<YOUR TETRAGRAPH>@code.web-education.net/ODE/mobile-app.git
-# Note : <YOUR TETRAGRAPH> is your 4-letter identifier within Open Digital Education.
+git clone git@github.com/opendigitaleducation/ode-mobile-framework.git
 
-cd mobile-app
+
+cd ode-mobile-framework
 
 npm install
 ```
@@ -44,7 +44,7 @@ react-native run-android --deviceId [string]
 Note on Debugging
 -----------------
 
-Because of the two layers of code (JS and Native), you cannot debug Pocket just with one tool.
+Because of the two layers of code (JS and Native), you cannot debug ODE Mobile Framework just with one tool.
 
 To debug JS part, you can install a remote JS debugger, like [React Native Debugguer](https://github.com/jhen0409/react-native-debugger).
 
@@ -55,7 +55,7 @@ To debug Android native code, you may use Android Studio, or run `adb logcat` in
 Override configuration
 ----------------------
 
-Pocket has different overrides (ONE, NEO, ...) which differs on appId, name, assets and platform configuration.
+ODE Mobile Framework has different overrides (ONE, NEO, ...) which differs on appId, name, assets and platform configuration.
 By default, the override used in a generic development one.
 
 You can switch override with these simple commands :
