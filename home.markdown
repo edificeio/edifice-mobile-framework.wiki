@@ -1,11 +1,11 @@
-# The Mobile Framework
+# ODE Mobile Framework
 
-The Mobile Framwork let you create alternative way to use ODE Framework from a smartphone or a tablet.
+ODE Mobile Framework let you create alternative way to use ODE Framework from a smartphone or a tablet.
 It is built with React Native, and some other popular libraries for React Native mobile development.
 
 ## Key concepts and components
 
-The Mobile Framework provides a mobile application boilerplate. It furnishes a large set of tools to make easier the creation of a ready-to-use mobile application : 
+ODE Mobile Framework provides a mobile application boilerplate. It furnishes a large set of tools to make easier the creation of a ready-to-use mobile application : 
 
 - a base configured React Native application
 - an asset customization tool to brand your final application
@@ -19,7 +19,7 @@ The Mobile Framework provides a mobile application boilerplate. It furnishes a l
   - [Application modules](./functional-module) are independent set of features that often correspond to a thematic (homeworks, conversation, ...)
   - [Timeline plugins](./timeline-plugin) are extensions that add to the Timeline module some extra features, to handle more sources of notifications
 
-When you use Mobile Framework, your job is only to add modules to provide more features to the end users.
+When you use ODE Mobile Framework, your job is only to add modules to provide more features to the end users.
 
 ## Where to start
 
