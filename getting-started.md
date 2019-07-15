@@ -21,6 +21,8 @@ npm install
 
 Run only for IOS
 ```bash
+# Make sure you have Cocoa Pods installed => https://cocoapods.org/
+
 cd ios
 pod install
 cd ..
