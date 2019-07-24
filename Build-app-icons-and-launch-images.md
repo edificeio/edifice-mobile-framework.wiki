@@ -1,5 +1,3 @@
-# Build app icons and launch images
-
 Here's a way to build easily app icons and launch images.
 
 ## 1 — Build your app icon
@@ -9,7 +7,7 @@ The size of you logo may be around 66.666% of the image (= 682px).
 
 ## 2 – Build you launch image
 
-Create an image that are 3 times bigger that the logo (= 3072px). Fill it with your app main color an place your previously created app icon image at the center, scaled at 50%.
+Create an image that are 3 times bigger that the logo (= 3072px). Fill it with your app main color an place your previously created app icon image at the center.
 
 ## 3 — Generate the assets for the app icon
 
