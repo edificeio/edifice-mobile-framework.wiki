@@ -29,4 +29,7 @@ Leave the "Background color" blank, ensure "Include iOS Contents.json" is **Yes*
 
 Unarchive the content of the generated two zip files. Each of these contains an "iOS" and an "Android" folder (these are not on the top-level). Merge these folders based of the name and rename them "ios" and "android" (in lowercase).
 
-Put these two folders in the override folder of your choice.
+Put all content of the "ios" folder in a "ios/appe" folder.
+Put all content of the "android" folder in a "android/app" folder.
+
+Put the "ios" and the "android" folders in the override of your choice.
