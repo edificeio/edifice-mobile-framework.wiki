@@ -125,7 +125,7 @@ export default [
 ### That's it !
 
 Your functional module is ready to work.
-Don't forget to create you I18n key for your functional module title (See "[I18n](./ii8n)" section of this documentation), and to create your two icons (See "[Icons](./ui-components#icons)" section of this documentation).
+Don't forget to create you I18n key for your functional module title (See "[I18n](./i8n)" section of this documentation), and to create your two icons (See "[Icons](./ui-components#icons)" section of this documentation).
 
 Then, you can build your app and go to your new functional module in the tab bar.
 
