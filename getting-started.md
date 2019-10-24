@@ -5,13 +5,13 @@ ODE Mobile Framework, as a React Native application, has two layers of code : a 
 
 ##### 1. Follow the steps described at "Installing dependencies" section of [React Native's documentation](https://facebook.github.io/react-native/docs/getting-started.html) under the "React Native CLI Quickstart" tab.
 
-  > The latest compatible React Native version is currently the **0.57.1**.
+  > The latest compatible React Native version is currently the **0.60.3**.
 
 ##### 2. Once all environment dependencies are installed, you can start running ODE Mobile Framework locally :
 
 ```bash
 # Clone
-git clone git@github.com/opendigitaleducation/ode-mobile-framework.git
+git clone https://github.com/opendigitaleducation/ode-mobile-framework.git
 
 
 cd ode-mobile-framework
