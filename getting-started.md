@@ -22,6 +22,9 @@ npm install
 Run only for IOS
 ```bash
 # Make sure you have Cocoa Pods installed => https://cocoapods.org/
+# As of 24 oct 2019, AppCenter pod isn't compatible with cocoapods 1.8.x
+
+# sudo gem install cocoapods -v 1.7.5
 
 cd ios
 pod install
