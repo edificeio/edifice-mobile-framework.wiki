@@ -11,7 +11,7 @@ The application could be in two states:
 In Android, we can achieve this with the help of Intent Filters. 
 
 
-#Intent Filter
+# Intent Filter
 
 Intent filters are basically filters that define what an app can expect as its input. 
 
