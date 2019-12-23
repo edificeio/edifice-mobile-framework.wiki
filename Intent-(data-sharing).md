@@ -1,14 +1,47 @@
 # Introduction
 
-These notifications are that native ones that displays on a smartphone or a tablet, that we can see on the lock screen, or by sliding down the top of the screen.
-Touching a push-notification open a corresponding app on the corresponding page.
+React-native provide mechanism that permits to share a document into the desired application. 
 
-Mobile Framework works with the Web Timeline of ODE platform and Google Cloud Messaging to provide the push-notification feature.
+The application could be in two states:
 
-Users will be able to see push-notification that take them to the right page when open it. They will also be able to toggle push-notifications in the `user` application module.
+* close
+* in background
 
-The role of Mobile Framework is not to send or receive push-notifications, but to route the user to the right page when the notification in open.
 
+In Android, we can achieve this with the help of Intent Filters. Intent filters are basically filters that define what an app can expect as its input. 
+
+Intent filter are specified in androidmanifest.xml file.
+
+Here an extract for ent:
+
+```javascript
+         <activity
+                android:name=".MainActivity"
+                android:label="@string/app_name"
+                android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+                android:windowSoftInputMode="adjustResize"
+                android:launchMode="singleTask"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/*"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="text/*"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+        </activity>
+```javascript
+
+In the ent application, we have two intent filters:
+
+One creating an icon on the mobile desktop, permitting to lauch the application
 ## Set up Google Cloud Messaging (Not Mobile Framework)
 
 > ToDo : Nabil, là je suis largué...
