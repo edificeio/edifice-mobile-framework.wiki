@@ -1,6 +1,6 @@
 # Introduction
 
-React-native provide mechanism that permits to share a document into the desired application. 
+React-native provide mechanism that permits to share a document into the desired application (ent). 
 
 The application could be in two states:
 
@@ -53,16 +53,22 @@ The second intent filter permits to:
 * associate data (intent) to the application
 * launch the application
 
-Another thing very interesting: intents are embedded inside android activities
+Another thing interesting to note: intents are embedded inside android activities
 
-# API
+# Architecture
 
-## Concept
+How the ent application can receive these documents?
 
-There is differents possibilities to receive intents. 
-We have privilegied API with loose coupling like messaging to communicate.
+There is differents possibilities. We have privilegied API with loose coupling between software layers.
 
-react-native provide api which permits that:
+react-native provide 3 api which both permits that: 
+
+* ActivityEventListener, 
+* LifecycleEventListener, 
+* RCTDeviceEventEmitter
+
+
+### ActivityEventListener
 
 ```javascript
 /**
@@ -79,27 +85,11 @@ public interface ActivityEventListener {
 }
 ```
 
+### LifecycleEventListener
 
 ```javascript
 /**
  * Listener for receiving activity lifecycle events.
- *
- * <p>When multiple activities share a react instance, only the most recent one's lifecycle events
- * get forwarded to listeners. Consider the following scenarios:
- *
- * <ol>
- *   <li>Navigating from Activity A to B will trigger two events: A#onHostPause and B#onHostResume.
- *       Any subsequent lifecycle events coming from Activity A, such as onHostDestroy, will be
- *       ignored.
- *   <li>Navigating back from Activity B to Activity A will trigger the same events: B#onHostPause
- *       and A#onHostResume. Any subsequent events coming from Activity B, such as onHostDestroy,
- *       are ignored.
- *   <li>Navigating back from Activity A to a non-React Activity or to the home screen will trigger
- *       two events: onHostPause and onHostDestroy.
- *   <li>Navigating from Activity A to a non-React Activity B will trigger one event: onHostPause.
- *       Later, if Activity A is destroyed (e.g. because of resource contention), onHostDestroy is
- *       triggered.
- * </ol>
  */
 public interface LifecycleEventListener {
 
@@ -124,32 +114,30 @@ public interface LifecycleEventListener {
 }
 ```
 
-These API are Java API, so a native java/kotlin module need to be developped to subscribe to theses events
+### RCTDeviceEventEmitter
 
-So how to transmit these notifications to our react-native js code?
+signal events to JavaScript without being invoked directly
 
-It will be a pitty to do polling, will lost all the benefice to do publish subscribe on the android side.
 
-Another react-native api is to our rescue:
-
+# Implementation
 
 
 
-We forked the project react-native-file-intent.
-We add the following enhancments:
+We forked the project react-native-file-intent which provided interested functionnalities like filepath calculation.
+
+We added the following enhancments:
 
 - return the content uri
-- have a "publush subscribe " API to receive share event.
+- have a "publish subscribe" API 
 
 
 ## Native code
 
-Here the corresponding native code permitting to notify intent
+Here the corresponding native code permitting to notify intent to js code
 
 ```javascript
 public RNFileShareIntentModule(ReactApplicationContext reactContext) {
-    super(reactContext);
-    this.reactContext = reactContext;
+    ...
     reactContext.addActivityEventListener(this);
     reactContext.addLifecycleEventListener(this);
   }
@@ -173,23 +161,99 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
     }
   }
 
-  @Override
-  public void onHostPause() {
-  }
+...
+  /**
+   * Share the intent
+   * @param intent
+   */
+   private void shareFile(Intent intent) {
+    String action = intent.getAction();
+    String type = intent.getType();
+    Activity currentActivity = getCurrentActivity();
 
-  @Override
-  public void onHostDestroy() {
-  }
+    WritableMap res = new WritableNativeMap();
+    if (Intent.ACTION_SEND.equals(action)) {
+      if (type.startsWith("application/") || type.startsWith("audio/") || type.startsWith("image/") ||
+              type.startsWith("video/")) {
+          sendEvent( fileHelper.getFileData(intent.getParcelableExtra(Intent.EXTRA_STREAM), currentActivity));
+      }
+    }
 
 ...
 
+  /**
+   * send event to js code
+   * "FileShareIntent" is the name space subscription
+   * @param params
+   */
+  private void sendEvent(WritableMap params) {
+    reactContext
+      .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+      .emit("FileShareIntent", params);
+  }
+
+```
+
+
+## js code
+
+We use an HOC above the MainNavigator.
+The interest to use MainNavigator as Hoc is we don't have to test the existance of MainNavigator because we are main navigator.
+
+```
+export default function withLinkingAppWrapper(WrappedComponent: React.Component): React.Component {
+  class HOC extends React.Component {
+    eventEmitter: NativeEventEmitter | null = null;
+
+    public componentDidMount() {
+      if (Platform.OS === "android") {
+        RNFileShareIntent.getFilePath((contentUri: ContentUri) => {
+          this.navigate(contentUri);
+        });
+
+        this.eventEmitter = new NativeEventEmitter(NativeModules.RNFileShareIntent);
+
+        this.eventEmitter.addListener("FileShareIntent", (contentUri: ContentUri) => {
+          this.navigate(contentUri);
+        });
+      }
+    }
+
+    private navigate(contentUri: ContentUri) {
+      nainNavNavigate("Workspace", {
+        contentUri: null,
+        filter: FilterId.root,
+        parentId: FilterId.root,
+        title: I18n.t("workspace"),
+        childRoute: "Workspace",
+        childParams: {
+          parentId: "owner",
+          filter: FilterId.owner,
+          title: I18n.t("owner"),
+          contentUri: [contentUri],
+        },
+      });
+    }
+
+    public componentWillUnmount(): void {
+      if (Platform.OS === "android") this.eventEmitter?.removeListener("FileShareIntent", this.navigate);
+    }
+
+    public render() {
+      return <WrappedComponent {...this.props} />;
+    }
+  }
+
+  return HOC;
+}
+```
+
+We see in checking the code a explicit call to native module RNFileShareIntent.getFilePath((contentUri: ContentUri) is done.
+
+That's because ActivityEvent and LifecycleEvent are not call when ent application is close.
 
 
 
-We choice two:
-* polling the corresponding activity to see if there is an intent
-* receive intents from activities notification 
 
-Activities notifications are not received on the application when the application is close. So we need to do polling in that case.
 
 
