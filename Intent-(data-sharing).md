@@ -42,7 +42,7 @@ Here an extract for ent containing the intent-filter sections:
                 <data android:mimeType="video/*"/>
             </intent-filter>
         </activity>
-```javascript
+```
 
 
 The first intent filter permits to:
@@ -57,10 +57,12 @@ Another thing very interesting: intents are embedded inside android activities
 
 # API
 
+## Concept
+
 There is differents possibilities to receive intents. 
 We have privilegied API with loose coupling like messaging to communicate.
 
-react-native provide two api which permits that:
+react-native provide api which permits that:
 
 ```javascript
 /**
@@ -75,6 +77,7 @@ public interface ActivityEventListener {
   /** Called when a new intent is passed to the activity */
   void onNewIntent(Intent intent);
 }
+```
 
 
 ```javascript
@@ -119,7 +122,67 @@ public interface LifecycleEventListener {
    */
   void onHostDestroy();
 }
+```
+
+These API are Java API, so a native java/kotlin module need to be developped to subscribe to theses events
+
+So how to transmit these notifications to our react-native js code?
+
+It will be a pitty to do polling, will lost all the benefice to do publish subscribe on the android side.
+
+Another react-native api is to our rescue:
+
+
+
+
+We forked the project react-native-file-intent.
+We add the following enhancments:
+
+- return the content uri
+- have a "publush subscribe " API to receive share event.
+
+
+## Native code
+
+Here the corresponding native code permitting to notify intent
+
 ```javascript
+public RNFileShareIntentModule(ReactApplicationContext reactContext) {
+    super(reactContext);
+    this.reactContext = reactContext;
+    reactContext.addActivityEventListener(this);
+    reactContext.addLifecycleEventListener(this);
+  }
+
+  @Override
+  public void onNewIntent(Intent aIntent) {
+    /* if all processing is made on onNewIntent, that not works on the second call when application in background */
+
+    if (mIntent == null) {
+      mIntent = aIntent;
+    }
+  }
+
+  @Override
+  public void onHostResume() {
+    Intent aIntent =  mIntent;
+
+    if (mIntent != null) {
+      mIntent = null;
+      shareFile(aIntent);
+    }
+  }
+
+  @Override
+  public void onHostPause() {
+  }
+
+  @Override
+  public void onHostDestroy() {
+  }
+
+...
+
 
 
 
