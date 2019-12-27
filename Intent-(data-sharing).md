@@ -72,12 +72,11 @@ react-native provide 3 api which both permits that:
 
 ```javascript
 /**
- * Listener for receiving activity events. Consider using {@link BaseActivityEventListener} if
- * you're not interested in all the events sent to this interface.
- */
+ * Listener for receiving activity events.
+**/
 public interface ActivityEventListener {
 
-  /** Called when host (activity/service) receives an {@link Activity#onActivityResult} call. */
+  /** Called when host (activity/service) receives an onActivityResult call. */
   void onActivityResult(Activity activity, int requestCode, int resultCode, Intent data);
 
   /** Called when a new intent is passed to the activity */
@@ -94,29 +93,17 @@ public interface ActivityEventListener {
 public interface LifecycleEventListener {
 
   /**
-   * Called either when the host activity receives a resume event (e.g. {@link Activity#onResume} or
-   * if the native module that implements this is initialized while the host activity is already
-   * resumed. Always called for the most current activity.
+   * Called when application resume (background ===> foreground)
    */
   void onHostResume();
 
-  /**
-   * Called when host activity receives pause event (e.g. {@link Activity#onPause}. Always called
-   * for the most current activity.
-   */
-  void onHostPause();
-
-  /**
-   * Called when host activity receives destroy event (e.g. {@link Activity#onDestroy}. Only called
-   * for the last React activity to be destroyed.
-   */
-  void onHostDestroy();
+  ...
 }
 ```
 
 ### RCTDeviceEventEmitter
 
-signal events to JavaScript without being invoked directly
+Signal events to JavaScript without being invoked directly
 
 
 # Implementation
