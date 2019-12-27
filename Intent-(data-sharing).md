@@ -120,7 +120,7 @@ We added the following enhancments:
 
 ## Native code
 
-Here the corresponding native code permitting to notify intent to js code
+Here the corresponding native code permitting to handle intent notifications
 
 ```javascript
 public RNFileShareIntentModule(ReactApplicationContext reactContext) {
@@ -131,7 +131,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
 
   @Override
   public void onNewIntent(Intent aIntent) {
-    /* if all processing is made on onNewIntent, that not works on the second call when application in background */
+    /* if call to js code is made on onNewIntent, that not works on the second call when application in background. So its done on onHostResume() function. */
 
     if (mIntent == null) {
       mIntent = aIntent;
@@ -150,7 +150,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
 
 ...
   /**
-   * Share the intent
+   * Share the intent to js application part
    * @param intent
    */
    private void shareFile(Intent intent) {
@@ -184,8 +184,9 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
 
 ## js code
 
-We use an HOC above the MainNavigator.
-The interest to use MainNavigator as Hoc is we don't have to test the existance of MainNavigator because we are main navigator.
+MainNavigator instance is mandatory because on receipt of an intent, we navigate to the workspace.
+So We use an HOC above the MainNavigator to do the navigation.
+That permits not to have to test a MainNavigator instance has been created.
 
 ```
 export default function withLinkingAppWrapper(WrappedComponent: React.Component): React.Component {
@@ -235,9 +236,9 @@ export default function withLinkingAppWrapper(WrappedComponent: React.Component)
 }
 ```
 
-We see in checking the code a explicit call to native module RNFileShareIntent.getFilePath((contentUri: ContentUri) is done.
+On the function componentDidMount, we an explicit call to native module RNFileShareIntent.getFilePath((contentUri: ContentUri) is done.
 
-That's because ActivityEvent and LifecycleEvent are not call when ent application is close.
+That's because ActivityEvent and LifecycleEvent are not call when ent application is open explicitly.
 
 
 
