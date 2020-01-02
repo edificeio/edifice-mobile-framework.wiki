@@ -2,12 +2,6 @@
 
 React-native provide mechanism that permits to share a document into the desired application (ent). 
 
-The application could be in two states:
-
-* close
-* in background
-
-
 In Android, we can achieve this with the help of Intent Filters. 
 
 
@@ -17,7 +11,7 @@ Intent filters are basically filters that define what an app can expect as its i
 
 Intent filter are specified in androidmanifest.xml file.
 
-Here an extract for ent containing the intent-filter sections:
+Here an extract for ent app containing the intent-filter sections:
 
 ```javascript
          <activity
@@ -47,11 +41,11 @@ Here an extract for ent containing the intent-filter sections:
 
 The first intent filter permits to:
 * create an icon on the desktop of the application
-* launch the application from the desktop icon
+* launch the ent application from the desktop icon
 
 The second intent filter permits to:
-* associate data (intent) to the application
-* launch the application
+* associate document (intent) to the ent application
+* launch the ent application from the share menu of the document
 
 Another thing interesting to note: intents are embedded inside android activities
 
@@ -59,7 +53,7 @@ Another thing interesting to note: intents are embedded inside android activitie
 
 How the ent application can receive these documents?
 
-There is differents possibilities. We have privilegied API with loose coupling between software layers.
+There is differents possibilities to do it. We have privilegied API with loose coupling between software layers.
 
 react-native provide 3 api which both permits that: 
 
@@ -76,10 +70,11 @@ react-native provide 3 api which both permits that:
 **/
 public interface ActivityEventListener {
 
-  /** Called when host (activity/service) receives an onActivityResult call. */
-  void onActivityResult(Activity activity, int requestCode, int resultCode, Intent data);
+  ...
 
-  /** Called when a new intent is passed to the activity */
+  /** Called when a new intent is passed to the activity, 
+  *   Application could be inactive or in background
+  **/
   void onNewIntent(Intent intent);
 }
 ```
@@ -103,7 +98,8 @@ public interface LifecycleEventListener {
 
 ### RCTDeviceEventEmitter
 
-Signal events to JavaScript without being invoked directly
+Signal events to JavaScript code from android native code (Java/Kotlin language)
+Will be call by onHostResume()
 
 
 # Implementation
@@ -128,16 +124,19 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
     reactContext.addActivityEventListener(this);
     reactContext.addLifecycleEventListener(this);
   }
+```
 
+```javascript
   @Override
   public void onNewIntent(Intent aIntent) {
-    /* if call to js code is made on onNewIntent, that not works on the second call when application in background. So its done on onHostResume() function. */
+    /* if call to js code is made on onNewIntent, that not works on the second call when application in background. So this is done on onHostResume() function. */
 
     if (mIntent == null) {
       mIntent = aIntent;
     }
   }
 
+```javascript
   @Override
   public void onHostResume() {
     Intent aIntent =  mIntent;
@@ -147,8 +146,9 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
       shareFile(aIntent);
     }
   }
-
 ...
+
+```javascript
   /**
    * Share the intent to js application part
    * @param intent
@@ -165,9 +165,10 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
           sendEvent( fileHelper.getFileData(intent.getParcelableExtra(Intent.EXTRA_STREAM), currentActivity));
       }
     }
-
 ...
 
+
+```javascript
   /**
    * send event to js code
    * "FileShareIntent" is the name space subscription
@@ -236,9 +237,31 @@ export default function withLinkingAppWrapper(WrappedComponent: React.Component)
 }
 ```
 
-On the function componentDidMount, we an explicit call to native module RNFileShareIntent.getFilePath((contentUri: ContentUri) is done.
+On the function componentDidMount, an explicit call to native module 
 
-That's because ActivityEvent and LifecycleEvent are not call when ent application is open explicitly.
+````javascript
+RNFileShareIntent.getFilePath((contentUri: ContentUri) 
+````
+
+is done.
+
+getFilePath is just a call to shareFile function
+
+
+```javascript
+  @ReactMethod
+  public void getFilePath(Callback successCallback) {
+    Activity mActivity = getCurrentActivity();
+
+    if(mActivity == null) { return; }
+
+    Intent intent = mActivity.getIntent();
+    shareFile(intent);
+  }
+```
+
+
+This code is neccessary because ActivityEvent and LifecycleEvent are not call when ent application is open explicitly, so an explicit call to shareFile must be done.
 
 
 
