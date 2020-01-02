@@ -135,6 +135,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
       mIntent = aIntent;
     }
   }
+``
 
 ```javascript
   @Override
@@ -147,6 +148,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
     }
   }
 ...
+
 
 ```javascript
   /**
