@@ -169,7 +169,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
           sendEvent( fileHelper.getFileData(intent.getParcelableExtra(Intent.EXTRA_STREAM), currentActivity));
       }
     }
-...
+```
 
 
 ```javascript
