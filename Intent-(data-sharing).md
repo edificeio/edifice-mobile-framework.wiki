@@ -149,7 +149,7 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
       shareFile(aIntent);
     }
   }
-...
+```
 
 
 ```javascript
