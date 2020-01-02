@@ -129,7 +129,9 @@ public RNFileShareIntentModule(ReactApplicationContext reactContext) {
 ```javascript
   @Override
   public void onNewIntent(Intent aIntent) {
-    /* if call to js code is made on onNewIntent, that not works on the second call when application in background. So this is done on onHostResume() function. */
+    /* if call to js code is made on onNewIntent, that not works on the second call
+       when application in background. So this is done on onHostResume() function.
+    */
 
     if (mIntent == null) {
       mIntent = aIntent;
