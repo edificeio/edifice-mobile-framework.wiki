@@ -28,4 +28,4 @@ Thus, you will be able to access the Carousel modal within any component located
 * `images` is an array of objects representing each image to be viewed, an alternative title, as well as an optional link displayed beneath the image (type: `Array<{ src: ImageURISource; alt: string; linkTo?: string }>`)
 * `startIndex` is the index of the image within the array to display first when the Carousel is launched (typically the one the user has tapped on)
 
-To make things even easier, navigation towards the Carousel modal has already been implemented within the Images component (/app/src/ui/images), which means you can simply use it whenever you want to display a group of images that can be opened in the Carousel.
+To make things even easier, navigation towards the Carousel modal has already been implemented within the `Images` component (/app/src/ui/images), which means you can simply use it whenever you want to display a group of images that can be opened in the Carousel.
