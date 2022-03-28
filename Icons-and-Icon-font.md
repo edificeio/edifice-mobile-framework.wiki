@@ -44,7 +44,7 @@ To update the icon font, just follow these steps :
 5. Select all the icon and click on the "Generate Font" tab.
 6. Click on the button "Download" and unarchive the resulting zip file.
 7. Replace the previous `/assets/selection.json` with the `selection.json` in the resulting archive.
-8. Replace the previous `/assets/fonts/icomoon.ttf` with the `icomoon.ttf` in the resulting archive.
+8. Replace the previous `/ios/Fonts/icomoon.ttf` with the `icomoon.ttf` in the resulting archive.
 9. Replace the previous `/android/app/src/main/assets/fonts/icomoon.ttf`with the `icomoon.ttf` in the resulting archive.
 10. Commit and enjoy
 
